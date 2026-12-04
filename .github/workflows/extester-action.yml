@@ -70,3 +70,22 @@ jobs:
           test "${{ steps.extester.outcome }}" = failure
           test -n "${{ steps.extester.outputs.artifact-name }}"
           ls -R "${{ steps.extester.outputs.storage }}/screenshots"
+
+  cache-hit:
+    name: cache hit (ubuntu)
+    needs: [ui]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run compile
+      - name: Run UI tests
+        id: extester
+        uses: ./.github/actions/extester
+      - name: Check VS Code and ChromeDriver came from the cache
+        shell: bash
+        run: test "${{ steps.extester.outputs.cache-hit }}" = true
