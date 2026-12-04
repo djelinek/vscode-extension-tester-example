@@ -26,9 +26,7 @@ function extesterPackage() {
 		const pjsonPath = require.resolve('vscode-extension-tester/package.json', { paths: [process.cwd()] });
 		return { dir: path.dirname(pjsonPath), pjson: JSON.parse(fs.readFileSync(pjsonPath, 'utf8')) };
 	} catch {
-		throw new Error(
-			'vscode-extension-tester is not installed in the working directory. Run `npm ci` (or your package manager) before this action.',
-		);
+		throw new Error('vscode-extension-tester is not installed in the working directory. Run `npm ci` (or your package manager) before this action.');
 	}
 }
 
@@ -114,7 +112,13 @@ async function main() {
 	}
 
 	const storage = path
-		.resolve(input('STORAGE') || setup.storage || run.storage || process.env.TEST_RESOURCES || path.join(process.env.RUNNER_TEMP || require('node:os').tmpdir(), 'test-resources'))
+		.resolve(
+			input('STORAGE') ||
+				setup.storage ||
+				run.storage ||
+				process.env.TEST_RESOURCES ||
+				path.join(process.env.RUNNER_TEMP || require('node:os').tmpdir(), 'test-resources'),
+		)
 		.replace(/\\/g, '/');
 
 	// Insider builds (and an unresolved latest) change under the same version

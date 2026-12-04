@@ -1,6 +1,6 @@
 name: ExTester UI tests
 description: Run VS Code extension UI tests with ExTester, with a virtual display on Linux, cached VS Code and ChromeDriver downloads, and test artifacts on failure.
-author: Red Hat
+author: Red Hat Developer
 branding:
   icon: check-square
   color: red
@@ -11,71 +11,71 @@ inputs:
       Test files or globs to run, one per line or separated by spaces (for example `./out/ui-test/*.test.js`).
       Leave empty to use `run.testFiles` from extester.config.json.
     required: false
-    default: ''
+    default: ""
   vscode-version:
     description: VS Code version to test against - `latest`, `max`, `min` or a version such as `1.149.0`. Leave empty to use extester.config.json, or latest.
     required: false
-    default: ''
+    default: ""
   vscode-type:
     description: VS Code release type, `stable` or `insider`. Leave empty to use extester.config.json, or stable.
     required: false
-    default: ''
+    default: ""
   storage:
     description: Folder for all test resources (VS Code, ChromeDriver, screenshots, reports). Defaults to extester.config.json, then $TEST_RESOURCES, then `<runner.temp>/test-resources`.
     required: false
-    default: ''
+    default: ""
   extensions-dir:
     description: Folder VS Code uses for extensions (`--extensions_dir`).
     required: false
-    default: ''
+    default: ""
   code-settings:
     description: Path to a settings.json for the test instance (`--code_settings`).
     required: false
-    default: ''
+    default: ""
   mocha-config:
     description: Path to a Mocha configuration file (`--mocha_config`).
     required: false
-    default: ''
+    default: ""
   install-dependencies:
     description: Install the extensions your extension depends on from the Marketplace (`--install_dependencies`).
     required: false
-    default: 'false'
+    default: "false"
   config:
     description: Path to extester.config.json, when it is not in the working directory.
     required: false
-    default: ''
+    default: ""
   args:
     description: More arguments for `extest setup-and-run`, for example `--log_level Debug --open_resource ./workspace`.
     required: false
-    default: ''
+    default: ""
   working-directory:
     description: Folder of the extension under test, where vscode-extension-tester is installed.
     required: false
-    default: '.'
+    default: "."
   cache:
     description: Cache the VS Code and ChromeDriver downloads, keyed on the OS, architecture, release type and VS Code version.
     required: false
-    default: 'true'
+    default: "true"
   xvfb:
     description: On Linux, run the tests under xvfb-run when no display is set.
     required: false
-    default: 'true'
+    default: "true"
   xvfb-screen:
     description: Screen geometry of the virtual display.
     required: false
-    default: '1920x1080x24'
+    default: "1920x1080x24"
   upload-artifacts:
     description: When the tests fail, upload screenshots, failure reports and logs as an artifact.
     required: false
-    default: 'true'
+    default: "true"
   artifact-name:
     description: Name of the failure artifact. Defaults to one built from the job, OS, architecture and VS Code version; set it when a matrix runs the same job and VS Code version more than once.
     required: false
-    default: ''
+    default: ""
   artifact-retention-days:
     description: Days to keep the failure artifact. Leave empty for the repository default.
     required: false
-    default: ''
+    default: ""
 
 outputs:
   vscode-version:
